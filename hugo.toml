@@ -1,0 +1,4 @@
+baseURL = 'https://dhaaselab.com/'
+locale = 'en-us'
+title = 'Devin Haase'
+theme = 'PaperMod'
