@@ -33,7 +33,7 @@ Everything below runs in my own lab on a VMware ESXi host, built and maintained 
 
 ## Work
 
-- **IronGrid Technologies (IT contractor):** I handle IT work for the City of Blue Earth's pool and fitness center under my own contracting name.
+- **IronGrid Technologies (independent IT contractor):** contracted by the City of Blue Earth to support the municipal pool and Faribault County Fitness Center: workstation setup and Windows updates, printers, Wi-Fi and network testing, the existing security-camera system, ProCare facility software, and seasonal readiness checks before opening.
 - **Blue Earth Swimming Pool (2023–present):** shift manager since 2025, plus lifeguard, swim lesson instructor and substitute water aerobics instructor. Red Cross Lifeguard, First Aid/CPR and Water Safety Instructor certified.
 
 ## Contact
