@@ -6,10 +6,7 @@ ShowToc = false
 hideMeta = true
 +++
 
-I'm a first-year Cyber Operations student at Dakota State University. I run a homelab where I build and secure real infrastructure: firewalls, 802.1X, Active Directory, reverse proxies, and ESXi. I'm working toward a career in cybersecurity.
-
-## Homelab
-
+I'm a first-year Cyber Operations student at Dakota State University. Outside class I build and secure a homelab that runs like a small company network, and I'm working toward a career in cybersecurity.
 ## Homelab
 
 Everything below runs in my own lab on a VMware ESXi host, built and maintained on my own time.
