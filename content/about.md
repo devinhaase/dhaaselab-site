@@ -36,4 +36,12 @@ Everything below runs in my own lab on a VMware ESXi host, built and maintained 
 
 ## Work
 
+- **IronGrid Technologies (IT contractor):** I handle IT work for the City of Blue Earth's pool and fitness center under my own contracting name.
+- **Blue Earth Swimming Pool (2023–present):** shift manager since 2025, plus lifeguard, swim lesson instructor and substitute water aerobics instructor. Red Cross Lifeguard, First Aid/CPR and Water Safety Instructor certified.
+
 ## Contact
+
+The best way to reach me is email: [devin@dhaaselab.com](mailto:devin@dhaaselab.com)
+
+You can also find me on [GitHub](https://github.com/devinhaase) and [LinkedIn](https://www.linkedin.com/in/devin-haase-3a0303187/).
+
