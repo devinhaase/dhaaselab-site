@@ -83,6 +83,8 @@ All done remotely over Twingate.
 
 ![Failed staging log before the Zone ID fix](acme-failed-log.png)
 
+![DNS rebind warning before the Alternate Hostnames fix](dns-rebind.png)
+
 ## Security decisions
 
 - **Least-privilege token:** DNS edit on one zone only, not the Global API Key. A leaked token can't touch the rest of the Cloudflare account, and the rotation above proved why that matters.
