@@ -2,3 +2,24 @@ baseURL = 'https://dhaaselab.com/'
 locale = 'en-us'
 title = 'Devin Haase'
 theme = 'PaperMod'
+[params]
+    env = 'production'
+    description = 'Cyber Operations student at Dakota State University. Homelab write-ups on network security, Active Directory and firewalls.'
+    defaultTheme = 'auto'
+    author = 'Devin Haase'
+    ShowReadingTime = true
+    ShowCodeCopyButtons = true
+    ShowToc = true
+
+[params.profileMode]
+    enabled = true
+    title = 'Devin Haase'
+    subtitle = 'Cyber Operations student at DSU · I build and secure real networks'
+
+[[params.profileMode.buttons]]
+    name = 'Projects'
+    url = '/projects/'
+
+[[params.profileMode.buttons]]
+    name = 'Write Ups'
+    url = '/writeups/'
