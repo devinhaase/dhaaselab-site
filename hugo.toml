@@ -19,23 +19,23 @@ enableRobotsTXT = true
     url = '/projects/'
     weight = 2
 
-[[menu.main]]
-    identifier = 'writeups'
-    name = 'Write-ups'
-    url = '/writeups/'
-    weight = 3
+#[[menu.main]]
+#    identifier = 'writeups'
+#    name = 'Write-ups'
+#    url = '/writeups/'
+#    weight = 3
 
 [[menu.main]]
     identifier = 'homelab'
     name = 'Homelab'
     url = '/homelab/'
-    weight = 4
+    weight = 3
 
 [[menu.main]]
     identifier = 'resume'
     name = 'Résumé'
     url = '/resume/'
-    weight = 5
+    weight = 4
 
 [outputs]
     home = ['HTML', 'RSS', 'JSON']
@@ -58,9 +58,10 @@ enableRobotsTXT = true
     name = 'Projects'
     url = '/projects/'
 
-[[params.profileMode.buttons]]
-    name = 'Write-ups'
-    url = '/writeups/'
+#[[params.profileMode.buttons]]
+#    name = 'Write-ups'
+#    url = '/writeups/'
+
 [[params.socialIcons]]
     name = 'Github'
     url = 'https://github.com/devinhaase'
