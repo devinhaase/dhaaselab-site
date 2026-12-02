@@ -29,6 +29,11 @@ Everything below runs in my own lab on a VMware ESXi host, built and maintained 
 
 ## Activities
 
+- **UND CyberHawks CTF 2026:** my team qualified online and placed top 20 at the in-person finals at the University of North Dakota.
+- **Cyber Conquest build team:** I help build the physical cable-patch board challenge for DakotaCon, DSU's cyber competition.
+- **IEEE CARS conference:** attended at UND alongside the CTF finals.
+- **DSU clubs:** Computer Club and CTF Club.
+
 ## Work
 
 ## Contact
