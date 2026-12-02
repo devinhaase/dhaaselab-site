@@ -2,6 +2,44 @@ baseURL = 'https://dhaaselab.com/'
 locale = 'en-us'
 title = 'Devin Haase'
 theme = 'PaperMod'
+enableRobotsTXT = true
+
+[pagination]
+    pagerSize = 10
+
+[[menu.main]]
+    identifier = 'about'
+    name = 'About'
+    url = '/about/'
+    weight = 1
+
+[[menu.main]]
+    identifier = 'projects'
+    name = 'Projects'
+    url = '/projects/'
+    weight = 2
+
+[[menu.main]]
+    identifier = 'writeups'
+    name = 'Write-ups'
+    url = '/writeups/'
+    weight = 3
+
+[[menu.main]]
+    identifier = 'homelab'
+    name = 'Homelab'
+    url = '/homelab/'
+    weight = 4
+
+[[menu.main]]
+    identifier = 'resume'
+    name = 'Résumé'
+    url = '/resume/'
+    weight = 5
+
+[outputs]
+    home = ['HTML', 'RSS', 'JSON']
+
 [params]
     env = 'production'
     description = 'Cyber Operations student at Dakota State University. Homelab write-ups on network security, Active Directory and firewalls.'
@@ -21,5 +59,16 @@ theme = 'PaperMod'
     url = '/projects/'
 
 [[params.profileMode.buttons]]
-    name = 'Write Ups'
+    name = 'Write-ups'
     url = '/writeups/'
+[[params.socialIcons]]
+    name = 'Github'
+    url = 'https://github.com/devinhaase'
+
+[[params.socialIcons]]
+    name = 'LinkedIn'
+    url = 'https://www.linkedin.com/in/devin-haase-3a0303187/'
+
+[[params.socialIcons]]
+    name = 'Email'
+    url = 'mailto:devin@dhaaselab.com'
