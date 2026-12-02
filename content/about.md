@@ -42,3 +42,5 @@ The best way to reach me is email: [devin@dhaaselab.com](mailto:devin@dhaaselab.
 
 You can also find me on [GitHub](https://github.com/devinhaase) and [LinkedIn](https://www.linkedin.com/in/devin-haase-3a0303187/).
 
+
+
