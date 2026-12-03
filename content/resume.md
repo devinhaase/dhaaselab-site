@@ -7,3 +7,5 @@ hideMeta = true
 +++
 
 [Download my résumé (PDF)](/resume/Devin_Haase_Resume.pdf)
+
+{{< pdf src="/resume/Devin_Haase_Resume.pdf" title="Devin Haase résumé" >}}
