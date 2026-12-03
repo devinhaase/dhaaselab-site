@@ -53,7 +53,11 @@ enableRobotsTXT = true
     enabled = true
     title = 'Devin Haase'
     subtitle = 'Cyber Operations student at DSU · I build and secure real networks'
-
+    imageUrl = '/images/profile.jpg'
+    imageTitle = 'Devin Haase'
+    imageWidth = 160
+    imageHeight = 160
+    
 [[params.profileMode.buttons]]
     name = 'Projects'
     url = '/projects/'
