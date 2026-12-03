@@ -4,3 +4,9 @@
   border: 1px solid var(--border);
   border-radius: 8px;
 }
+
+@media (max-width: 768px) {
+  .pdf-embed {
+    display: none;
+  }
+}

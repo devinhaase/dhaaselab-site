@@ -10,4 +10,4 @@
   ! X-Frame-Options
   ! Content-Security-Policy
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: default-src 'none'; frame-ancestors 'self'
+  Content-Security-Policy: frame-ancestors 'self'
