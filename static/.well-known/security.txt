@@ -1,0 +1,5 @@
+Contact: mailto:devin@dhaaselab.com
+Expires: 2027-12-01T00:00:00.000Z
+Encryption: https://keys.openpgp.org/vks/v1/by-fingerprint/32C1F8197ABFA26511247BA3E58C4AE8F21F6CA3
+Preferred-Languages: en
+Canonical: https://dhaaselab.com/.well-known/security.txt
