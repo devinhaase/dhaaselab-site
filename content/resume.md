@@ -1,7 +1,7 @@
 +++
 date = '2026-12-03T13:06:17-06:00'
 draft = false
-title = 'Resume'
+title = 'Résumé'
 ShowToc = false
 hideMeta = true
 +++
