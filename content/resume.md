@@ -6,4 +6,4 @@ ShowToc = false
 hideMeta = true
 +++
 
-![Download my résumé (PDF)](/resume/Devin_Haase_Resume.pdf)
+[Download my résumé (PDF)](/resume/Devin_Haase_Resume.pdf)
