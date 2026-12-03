@@ -57,14 +57,14 @@ enableRobotsTXT = true
     imageTitle = 'Devin Haase'
     imageWidth = 160
     imageHeight = 160
-    
+
 [[params.profileMode.buttons]]
     name = 'Projects'
     url = '/projects/'
 
-#[[params.profileMode.buttons]]
-#    name = 'Write-ups'
-#    url = '/writeups/'
+[[params.profileMode.buttons]]
+    name = 'Résumé'
+    url = '/resume/'
 
 [[params.socialIcons]]
     name = 'Github'
