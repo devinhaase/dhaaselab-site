@@ -1,10 +1,3 @@
-# Homelab Monitoring & Alerting: Uptime Kuma, Signal and Defense in Depth
-
-**Date:** December 2026 · **Role:** Solo build (design, implementation, documentation)
-**Stack:** Uptime Kuma 2.5 · signal-cli-rest-api · Docker · Nginx Proxy Manager · Authentik (forward auth) · Twingate · OPNsense / Unbound · iptables (DOCKER-USER) · age encryption · Google Apps Script · Telegram Bot API · VoIP.ms · Healthchecks.io · Python / Bash
-
----
-
 ## Summary
 
 I built a monitoring and alerting system for my homelab that watches **35 hosts and services**, sends alerts over **three independent channels** (Signal, Telegram and a Google Sheet log), and has an outside watcher that still alerts me if the whole house loses power or internet. All of it is locked down: the admin UI sits behind SSO with MFA, the APIs only accept connections from the hosts that need them, nothing is exposed to the internet, and every component has an encrypted, restore-tested backup.
@@ -12,6 +5,10 @@ I built a monitoring and alerting system for my homelab that watches **35 hosts 
 Along the way I found and fixed a real access-control gap in my remote-access setup. Traffic through my zero-trust connector was quietly bypassing host firewall rules.
 
 ![All monitors up](images/01-kuma-monitors-all-up.png)
+
+**Role:** Solo build (design, implementation, documentation) · **Date:** December 2026
+**Stack:** Uptime Kuma 2.5 · signal-cli-rest-api · Docker · Nginx Proxy Manager · Authentik (forward auth) · Twingate · OPNsense / Unbound · iptables (DOCKER-USER) · age encryption · Google Apps Script · Telegram Bot API · VoIP.ms · Healthchecks.io · Python / Bash
+
 
 ---
 
