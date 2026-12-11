@@ -1,10 +1,18 @@
+---
+title: "Homelab Monitoring & Alerting: Uptime Kuma, Signal and Defense in Depth"
+date: 2026-12-11
+description: "35 services monitored with alerts over Signal, Telegram and a Google Sheet log, an off-site dead man's switch, SSO in front of the dashboard, least-privilege firewalling, and encrypted, restore-tested backups."
+tags: ["homelab", "monitoring", "uptime-kuma", "signal", "authentik", "twingate", "docker", "iptables", "backups", "zero-trust"]
+draft: false
+---
+
 ## Summary
 
 I built a monitoring and alerting system for my homelab that watches **35 hosts and services**, sends alerts over **three independent channels** (Signal, Telegram and a Google Sheet log), and has an outside watcher that still alerts me if the whole house loses power or internet. All of it is locked down: the admin UI sits behind SSO with MFA, the APIs only accept connections from the hosts that need them, nothing is exposed to the internet, and every component has an encrypted, restore-tested backup.
 
 Along the way I found and fixed a real access-control gap in my remote-access setup. Traffic through my zero-trust connector was quietly bypassing host firewall rules.
 
-![All monitors up](images/01-kuma-monitors-all-up.png)
+![All monitors up](01-kuma-monitors-all-up.png)
 
 **Role:** Solo build (design, implementation, documentation) · **Date:** December 2026
 **Stack:** Uptime Kuma 2.5 · signal-cli-rest-api · Docker · Nginx Proxy Manager · Authentik (forward auth) · Twingate · OPNsense / Unbound · iptables (DOCKER-USER) · age encryption · Google Apps Script · Telegram Bot API · VoIP.ms · Healthchecks.io · Python / Bash
@@ -59,22 +67,22 @@ Remote access is LAN or Twingate only. Nothing is port-forwarded.
 - **Google Sheets** as a permanent, readable log: an Apps Script webhook writes each event as a colour-coded row (newest first), with a summary tab ranking which monitors fail most.
 - **Healthchecks.io dead man's switch:** Kuma checks in every minute. If check-ins stop because of power, ISP or a dead Pi, the off-site service alerts me.
 
-![Telegram alerts](images/03-telegram-down-up.png)
-![Sheet log: DOWN](images/04-sheet-down-row.png)
-![Sheet log: UP](images/05-sheet-up-row.png)
-![Signal alerts on the phone](images/06-signal-alerts-on-phone.png)
+![Telegram alerts](03-telegram-down-up.png)
+![Sheet log: DOWN](04-sheet-down-row.png)
+![Sheet log: UP](05-sheet-up-row.png)
+![Signal alerts on the phone](06-signal-alerts-on-phone.png)
 
 ### 3. Daily summary and backup-failure alerts
 - A Python script sends a **7:02 AM Signal summary**: monitors up/down (from the status page API), whether each of the five nightly backups landed on the NAS in the last 26 hours (checked over rsync), and disk usage.
 - Every backup job's cron line ends with `|| notify-signal.sh "<job> FAILED"`, so **a failed backup messages me** from whichever host it ran on.
 
-![Morning summary](images/07-morning-summary.png)
+![Morning summary](07-morning-summary.png)
 
 ### 4. Status page for a wall display
 - `status.dhaaselab.com` shows the lab status page with **no login**, but only on the LAN or Twingate.
 - The reverse proxy passes only the status-page paths. Any request for Kuma's admin pages on that hostname is redirected to the SSO-protected hostname.
 
-![Lab status page](images/02-lab-status-page.png)
+![Lab status page](02-lab-status-page.png)
 
 ---
 
@@ -89,8 +97,8 @@ Remote access is LAN or Twingate only. Nothing is port-forwarded.
 | **Secrets hygiene** | Bot tokens, webhook URLs, PINs and keys live in Bitwarden; screenshots are redacted; nothing sensitive is in the documentation. |
 | **Pinned versions** | Container images pinned to exact versions (no `latest`), with monthly update reminders. |
 
-![Authentik denying a non-admin](images/08-authentik-denied-non-admin.png)
-![Unauthenticated paths limited to the status page](images/09-authentik-unauthenticated-paths.png)
+![Authentik denying a non-admin](08-authentik-denied-non-admin.png)
+![Unauthenticated paths limited to the status page](09-authentik-unauthenticated-paths.png)
 
 ---
 
@@ -102,10 +110,10 @@ After locking the Signal API to the Kuma host's IP, I tested from my laptop expe
 
 **Lesson:** with zero-trust connectors, "only allow host X" rules have to account for the connector's address, and the resource definitions need explicit port limits.
 
-![tcpdump showing the connector as source](images/10-tcpdump-twingate-finding.png)
-![Twingate resource limited to SSH](images/11-twingate-port-restriction.png)
-![DOCKER-USER rules](images/12-docker-user-rules-mgmt01.png)
-![Direct access blocked from another server](images/13-direct-access-blocked.png)
+![tcpdump showing the connector as source](10-tcpdump-twingate-finding.png)
+![Twingate resource limited to SSH](11-twingate-port-restriction.png)
+![DOCKER-USER rules](12-docker-user-rules-mgmt01.png)
+![Direct access blocked from another server](13-direct-access-blocked.png)
 
 ---
 
@@ -120,8 +128,8 @@ After locking the Signal API to the Kuma host's IP, I tested from my laptop expe
 
 ## Backups and recovery
 
-![Kuma backup run](images/14-kuma-backup-run.png)
-![Kuma restore test](images/15-kuma-restore-test.png)
+![Kuma backup run](14-kuma-backup-run.png)
+![Kuma restore test](15-kuma-restore-test.png)
 
 Each run stops the container for a few seconds so the SQLite database isn't copied mid-write, then encrypts with age, rsyncs to the NAS and prunes to 7 copies. The restore test confirmed the decrypted database is a valid SQLite file.
 
@@ -136,8 +144,8 @@ Each run stops the container for a few seconds so the SQLite database isn't copi
 - All five nightly backups encrypted, monitored, and alerting on failure; restores tested.
 - Every component documented in runbooks (build steps, problems and fixes, operations, security notes).
 
-![Alert log](images/17-alert-log-sheet.png)
-![Signal linked device](images/16-signal-linked-device.png)
+![Alert log](17-alert-log-sheet.png)
+![Signal linked device](16-signal-linked-device.png)
 
 ---
 
